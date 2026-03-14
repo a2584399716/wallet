@@ -1,0 +1,69 @@
+syntax = "proto3";
+option go_package = "wallet/proto";
+
+package wallet;
+
+// =====================================
+// 服务定义
+// =====================================
+service WalletService {
+  // 1. 创建钱包 (对应 POST /wallets)
+  rpc CreateWallet (CreateWalletRequest) returns (CreateWalletResponse);
+
+  // 2. 获取钱包 (对应 GET /wallets/{wallet_id})
+  rpc GetWallet (GetWalletRequest) returns (GetWalletResponse);
+
+  // 3. 增加余额/筹码 (对应 POST /wallets/{wallet_id}/add_chips)
+  rpc AddChips (AddChipsRequest) returns (AddChipsResponse);
+
+  // 4. 转账 (对应 POST /wallets/transfer)
+  rpc Transfer (TransferRequest) returns (TransferResponse);
+}
+
+
+// 钱包基础实体
+message Wallet {
+  string id = 1;
+  int64 created_at = 2;
+  int64 updated_at = 3;
+  string balance = 4;
+}
+
+// --- CreateWallet ---
+message CreateWalletRequest {
+  // 创建钱包不需要传参
+}
+
+message CreateWalletResponse {
+  Wallet wallet = 1;
+}
+
+// --- GetWallet ---
+message GetWalletRequest {
+  string wallet_id = 1;
+}
+
+message GetWalletResponse {
+  Wallet wallet = 1;
+}
+
+// --- AddChips ---
+message AddChipsRequest {
+  string wallet_id = 1;
+  string amount = 2;
+}
+
+message AddChipsResponse {
+  Wallet wallet = 1;
+}
+
+// --- Transfer ---
+message TransferRequest {
+  string from_wallet_id = 1;
+  string to_wallet_id = 2;
+  string amount = 3;
+}
+
+message TransferResponse {
+  string message = 1;
+}
